@@ -3,9 +3,9 @@ extends Node2D
 
 const Util = preload("res://scripts/util.gd")
 
-const SPEED := 620.0
+const SPEED := 345.0
 const LIFETIME := 1.1
-const RADIUS := 2.0
+const RADIUS := 1.0
 
 var velocity := Vector2.ZERO
 var _life := LIFETIME

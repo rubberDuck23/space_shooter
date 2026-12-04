@@ -1,14 +1,15 @@
 extends Node2D
 ## A drifting, spinning rock. size_level 3 = large, 2 = medium, 1 = small.
+## Sizes and speeds are tuned for a 640x360 playfield.
 
 const Util = preload("res://scripts/util.gd")
 
-const RADII := {3: 42.0, 2: 24.0, 1: 12.0}
-const SPEEDS := {3: Vector2(30, 70), 2: Vector2(50, 110), 1: Vector2(80, 160)}
+const RADII := {3: 23.0, 2: 13.0, 1: 7.0}
+const SPEEDS := {3: Vector2(17, 39), 2: Vector2(28, 61), 1: Vector2(44, 89)}
 const SCORES := {3: 20, 2: 50, 1: 100}
 
 var size_level := 3
-var radius := 42.0
+var radius := 23.0
 var velocity := Vector2.ZERO
 var _spin := 0.0
 var _points := PackedVector2Array()
@@ -44,4 +45,4 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_polyline(_points, Color(0.8, 0.8, 0.85), 2.0)
+	draw_polyline(_points, Color(0.8, 0.8, 0.85), 1.0)

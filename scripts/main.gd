@@ -42,6 +42,7 @@ func _setup_input() -> void:
 	_add_action("thrust", [KEY_UP, KEY_W])
 	_add_action("shoot", [KEY_SPACE])
 	_add_action("restart", [KEY_ENTER, KEY_R])
+	_add_action("toggle_fullscreen", [KEY_F11])
 
 
 func _add_action(action_name: String, keys: Array) -> void:
@@ -58,16 +59,24 @@ func _build_hud() -> void:
 	add_child(layer)
 
 	_hud_label = Label.new()
-	_hud_label.position = Vector2(16, 10)
-	_hud_label.add_theme_font_size_override("font_size", 22)
+	_hud_label.position = Vector2(8, 4)
+	_hud_label.add_theme_font_size_override("font_size", 12)
 	layer.add_child(_hud_label)
 
 	_message_label = Label.new()
 	_message_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_message_label.add_theme_font_size_override("font_size", 36)
+	_message_label.add_theme_font_size_override("font_size", 20)
 	layer.add_child(_message_label)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_fullscreen"):
+		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 # ---------------------------------------------------------------- game flow
@@ -103,7 +112,7 @@ func _random_spawn_position() -> Vector2:
 	var pos := Vector2.ZERO
 	for attempt in 20:
 		pos = Vector2(randf() * size.x, randf() * size.y)
-		if pos.distance_to(player.position) > 200.0:
+		if pos.distance_to(player.position) > 110.0:
 			break
 	return pos
 
