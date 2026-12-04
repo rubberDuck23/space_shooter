@@ -25,4 +25,5 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, RADIUS, Color.WHITE)
+	# A crisp 2x2 pixel
+	draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.95, 0.6))

@@ -6,6 +6,12 @@ signal fired(pos: Vector2, angle: float)
 
 const Util = preload("res://scripts/util.gd")
 
+const SHIP_TEX := preload("res://assets/sprites/ship.png")
+const FLAME_TEX := [
+	preload("res://assets/sprites/flame_0.png"),
+	preload("res://assets/sprites/flame_1.png"),
+]
+
 const TURN_SPEED := 4.5      # radians / second
 const THRUST := 178.0        # acceleration while thrusting
 const MAX_SPEED := 250.0
@@ -70,10 +76,9 @@ func die() -> void:
 
 
 func _draw() -> void:
-	var hull := PackedVector2Array([
-		Vector2(0, -8), Vector2(6, 6), Vector2(0, 3), Vector2(-6, 6), Vector2(0, -8)
-	])
-	draw_polyline(hull, Color.WHITE, 1.0)
-	if thrusting and randf() > 0.3:
-		var flame := PackedVector2Array([Vector2(-3, 5), Vector2(0, 11), Vector2(3, 5)])
-		draw_polyline(flame, Color(1.0, 0.6, 0.2), 1.0)
+	# Engine flame first, so the ship is drawn on top of it
+	if thrusting:
+		var frame := int(Time.get_ticks_msec() / 60) % 2
+		var flame: Texture2D = FLAME_TEX[frame]
+		draw_texture(flame, Vector2(-flame.get_width() / 2.0, 6.0))
+	draw_texture(SHIP_TEX, -SHIP_TEX.get_size() / 2.0)
