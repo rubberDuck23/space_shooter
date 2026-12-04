@@ -1,29 +1,38 @@
 extends Node2D
-## A simple projectile that flies straight, wraps around the screen, and expires.
-
-const Util = preload("res://scripts/util.gd")
-
-const SPEED := 345.0
-const LIFETIME := 1.1
-const RADIUS := 1.0
+## A bullet. faction is "player" or "enemy". It dies on its own after `life` seconds.
 
 var velocity := Vector2.ZERO
-var _life := LIFETIME
+var faction := "player"
+var damage := 1
+var radius := 2.0
+var dead := false
+var _life := 1.0
 
 
-func launch(pos: Vector2, angle: float) -> void:
+func launch(pos: Vector2, dir: Vector2, speed: float, fac: String, life: float = 1.0) -> void:
 	position = pos
-	velocity = Vector2.UP.rotated(angle) * SPEED
+	velocity = dir.normalized() * speed
+	faction = fac
+	_life = life
 
 
 func _process(delta: float) -> void:
 	position += velocity * delta
-	position = Util.wrap(position, get_viewport_rect().size)
 	_life -= delta
 	if _life <= 0.0:
-		queue_free()
+		kill()
+
+
+func kill() -> void:
+	if dead:
+		return
+	dead = true
+	queue_free()
 
 
 func _draw() -> void:
-	# A crisp 2x2 pixel
-	draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.95, 0.6))
+	if faction == "player":
+		draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.95, 0.55))
+	else:
+		draw_rect(Rect2(-2, -2, 4, 4), Color(0.9, 0.2, 0.18))
+		draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.9, 0.8))

@@ -1,6 +1,7 @@
-# Space Shooter
+# Jeep Raid
 
-A bare-bones Asteroids-style game for Godot 4 (4.2 or newer; 4.3+ recommended for integer scaling).
+A top-down jeep shooter in the spirit of the NES classic *Jackal*, for Godot 4.3+ (made with 4.5).
+Fight your way up a scrolling stage, rescue prisoners of war and destroy the fortress boss.
 
 ## Run it
 Open Godot, click **Import**, pick `project.godot` in this folder, then press **F5**.
@@ -8,30 +9,32 @@ Open Godot, click **Import**, pick `project.godot` in this folder, then press **
 ## Controls
 | Action | Keys |
 | --- | --- |
-| Rotate | Left / Right  or  A / D |
-| Thrust | Up  or  W |
-| Shoot | Space |
-| Restart (after game over) | Enter  or  R |
+| Drive (8 directions) | Arrow keys  or  WASD |
+| Machine gun (fires the way the jeep faces) | Space  or  Z |
+| Grenade (lobbed forward, blast hurts enemies and buildings) | X  or  C |
+| Restart after game over / stage clear | Enter  or  R |
 | Toggle fullscreen | F11 |
 | Toggle music | M |
 
+## How to play
+- You have 5 lives. One enemy bullet destroys the jeep; you respawn with a short spell of protection.
+- Grenades blow up buildings (two hits each). Some buildings hide prisoners: drive close to a POW and he runs to your jeep.
+- Soldiers can be shot or run over. Turrets take 3 hits (or one grenade). Trucks charge down the road: do not ram them.
+- Each rescued POW is worth 500 points, plus 1000 more per POW when the stage is cleared. Beat the boss at the top of the map to win.
+
 ## Display
-- Base resolution: **640x360** (16:9), ready for pixel art.
-- Scales by whole numbers: 2x = 720p, 3x = 1080p, 4x = 1440p, 6x = 4K.
-- Stretch mode `viewport`, aspect `keep`, scale mode `integer`, nearest-neighbour texture filtering.
-- While developing, the window opens at 1280x720 (`window_*_override` in `project.godot`).
+Base resolution 640x360 (16:9), integer-scaled for pixel art: 3x = 1080p, 4x = 1440p, 6x = 4K.
 
 ## Layout
-- `main.tscn` - the only scene; just holds the main script.
-- `scripts/main.gd` - game controller: input, spawning, collisions, score, lives, waves, HUD.
-- `scripts/player.gd` - ship movement, shooting, respawn.
-- `scripts/asteroid.gd` - asteroid shape, drift, sizes (large -> medium -> small).
-- `scripts/bullet.gd` - projectile.
-- `scripts/explosion.gd` - plays an explosion sprite-sheet animation when an asteroid is destroyed.
-- `scripts/audio.gd` - plays music, looping engine sound and one-shot sound effects.
-- `scripts/util.gd` - screen wrap helper.
-- `assets/sprites/` - pixel-art ship, engine flame and asteroid sprites.
-- `assets/audio/` - chiptune music loop and sound effects (WAV).
+- `main.tscn` - the only scene; it just holds `scripts/main.gd`.
+- `scripts/main.gd` - game controller: input, camera scroll, collisions, score, lives, HUD, win/lose.
+- `scripts/level.gd` - the stage: terrain drawing, buildings/walls/water, and where every enemy and POW starts. Edit the lists in `_build()` to change the map.
+- `scripts/jeep.gd` - the player's jeep.
+- `scripts/soldier.gd`, `turret.gd` (also the boss), `truck.gd`, `pow.gd` - the actors.
+- `scripts/bullet.gd`, `grenade.gd`, `explosion.gd` - projectiles and effects.
+- `scripts/audio.gd` - music and sound effects.
+- `assets/sprites/`, `assets/audio/` - generated pixel art, tiles, music and sound effects.
 
-Everything is drawn with code (no art assets) and collisions are simple circle checks,
-so it is easy to swap in sprites, sounds and Area2D collisions later.
+## Leftovers from the old Asteroids version
+`scripts/player.gd`, `scripts/asteroid.gd` and the `ship`, `flame_*` and `asteroid_*` sprites are no longer used
+and can be deleted. The Asteroids-era sound effects `sfx_thrust.wav` and `music_main.wav` are unused too.
