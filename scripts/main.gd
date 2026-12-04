@@ -5,6 +5,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const AsteroidScript = preload("res://scripts/asteroid.gd")
 const BulletScript = preload("res://scripts/bullet.gd")
 const AudioScript = preload("res://scripts/audio.gd")
+const ExplosionScript = preload("res://scripts/explosion.gd")
 
 const EXPLODE_SFX := {3: "explode_l", 2: "explode_m", 1: "explode_s"}
 
@@ -137,6 +138,12 @@ func _spawn_asteroid(level: int, pos: Vector2) -> void:
 	asteroids.append(a)
 
 
+func _spawn_explosion(level: int, pos: Vector2) -> void:
+	var e = ExplosionScript.new()
+	e.setup(level, pos)
+	add_child(e)
+
+
 func _on_player_fired(pos: Vector2, angle: float) -> void:
 	var b = BulletScript.new()
 	b.launch(pos, angle)
@@ -193,6 +200,7 @@ func _check_bullet_hits() -> void:
 func _destroy_asteroid(a) -> void:
 	score += a.score_value()
 	audio.play_sfx(EXPLODE_SFX[a.size_level], 0.08)
+	_spawn_explosion(a.size_level, a.position)
 	if a.size_level > 1:
 		for i in 2:
 			_spawn_asteroid(a.size_level - 1, a.position)

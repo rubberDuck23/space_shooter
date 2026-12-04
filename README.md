@@ -27,6 +27,7 @@ Open Godot, click **Import**, pick `project.godot` in this folder, then press **
 - `scripts/player.gd` - ship movement, shooting, respawn.
 - `scripts/asteroid.gd` - asteroid shape, drift, sizes (large -> medium -> small).
 - `scripts/bullet.gd` - projectile.
+- `scripts/explosion.gd` - plays an explosion sprite-sheet animation when an asteroid is destroyed.
 - `scripts/audio.gd` - plays music, looping engine sound and one-shot sound effects.
 - `scripts/util.gd` - screen wrap helper.
 - `assets/sprites/` - pixel-art ship, engine flame and asteroid sprites.
