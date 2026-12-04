@@ -4,11 +4,15 @@ extends Node2D
 const PlayerScript = preload("res://scripts/player.gd")
 const AsteroidScript = preload("res://scripts/asteroid.gd")
 const BulletScript = preload("res://scripts/bullet.gd")
+const AudioScript = preload("res://scripts/audio.gd")
+
+const EXPLODE_SFX := {3: "explode_l", 2: "explode_m", 1: "explode_s"}
 
 const START_LIVES := 3
 const RESPAWN_DELAY := 1.5
 
 var player
+var audio
 var asteroids: Array = []
 var bullets: Array = []
 
@@ -27,6 +31,9 @@ func _ready() -> void:
 	_setup_input()
 	_build_hud()
 
+	audio = AudioScript.new()
+	add_child(audio)
+
 	player = PlayerScript.new()
 	add_child(player)
 	player.fired.connect(_on_player_fired)
@@ -43,6 +50,7 @@ func _setup_input() -> void:
 	_add_action("shoot", [KEY_SPACE])
 	_add_action("restart", [KEY_ENTER, KEY_R])
 	_add_action("toggle_fullscreen", [KEY_F11])
+	_add_action("toggle_music", [KEY_M])
 
 
 func _add_action(action_name: String, keys: Array) -> void:
@@ -72,6 +80,8 @@ func _build_hud() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_music"):
+		audio.toggle_music()
 	if event.is_action_pressed("toggle_fullscreen"):
 		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
@@ -98,10 +108,13 @@ func _new_game() -> void:
 	_message_label.text = ""
 	player.respawn(get_viewport_rect().size / 2.0)
 	_next_wave()
+	audio.start_music()
 
 
 func _next_wave() -> void:
 	wave += 1
+	if wave > 1:
+		audio.play_sfx("wave")
 	var count := 3 + wave
 	for i in count:
 		_spawn_asteroid(3, _random_spawn_position())
@@ -129,11 +142,14 @@ func _on_player_fired(pos: Vector2, angle: float) -> void:
 	b.launch(pos, angle)
 	add_child(b)
 	bullets.append(b)
+	audio.play_sfx("shoot", 0.06)
 
 
 # ---------------------------------------------------------------- per-frame
 
 func _process(delta: float) -> void:
+	audio.set_thrust(not game_over and player.alive and player.thrusting)
+
 	if game_over:
 		if Input.is_action_just_pressed("restart"):
 			_new_game()
@@ -146,6 +162,7 @@ func _process(delta: float) -> void:
 		_respawn_timer -= delta
 		if _respawn_timer <= 0.0:
 			player.respawn(get_viewport_rect().size / 2.0)
+			audio.play_sfx("respawn")
 
 	_check_bullet_hits()
 	_check_player_hit()
@@ -175,6 +192,7 @@ func _check_bullet_hits() -> void:
 
 func _destroy_asteroid(a) -> void:
 	score += a.score_value()
+	audio.play_sfx(EXPLODE_SFX[a.size_level], 0.08)
 	if a.size_level > 1:
 		for i in 2:
 			_spawn_asteroid(a.size_level - 1, a.position)
@@ -195,9 +213,14 @@ func _check_player_hit() -> void:
 
 func _lose_life() -> void:
 	player.die()
+	audio.play_sfx("player_die")
 	lives -= 1
 	if lives <= 0:
 		game_over = true
+		audio.stop_music()
+		get_tree().create_timer(0.9).timeout.connect(func():
+			if game_over:
+				audio.play_sfx("game_over"))
 		_message_label.text = "GAME OVER\nScore: %d\n\nPress Enter or R to restart" % score
 	else:
 		_respawn_timer = RESPAWN_DELAY

@@ -13,6 +13,7 @@ Open Godot, click **Import**, pick `project.godot` in this folder, then press **
 | Shoot | Space |
 | Restart (after game over) | Enter  or  R |
 | Toggle fullscreen | F11 |
+| Toggle music | M |
 
 ## Display
 - Base resolution: **640x360** (16:9), ready for pixel art.
@@ -26,7 +27,10 @@ Open Godot, click **Import**, pick `project.godot` in this folder, then press **
 - `scripts/player.gd` - ship movement, shooting, respawn.
 - `scripts/asteroid.gd` - asteroid shape, drift, sizes (large -> medium -> small).
 - `scripts/bullet.gd` - projectile.
+- `scripts/audio.gd` - plays music, looping engine sound and one-shot sound effects.
 - `scripts/util.gd` - screen wrap helper.
+- `assets/sprites/` - pixel-art ship, engine flame and asteroid sprites.
+- `assets/audio/` - chiptune music loop and sound effects (WAV).
 
 Everything is drawn with code (no art assets) and collisions are simple circle checks,
 so it is easy to swap in sprites, sounds and Area2D collisions later.
