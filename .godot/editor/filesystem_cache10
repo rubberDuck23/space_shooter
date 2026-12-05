@@ -1,7 +1,7 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1796432999
+::res://::1796433778
 main.tscn::PackedScene::-1::1795743689::0::1::::<><><>0<>0<><>::res://scripts/main.gd
-README.md::TextFile::-1::1796352867::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1796433778::0::1::::<><><>0<>0<><>::
 ::res://assets/::1796348155
 ::res://assets/audio/::1796352717
 music_main.wav::AudioStreamWAV::2202445830273197085::1796348155::1796348166::1::::<><><>0<>0<>dc0c0ea1f648c9e635d92b175c924ea2<>res://.godot/imported/music_main.wav-5cd31146c3765d15d0dc5a20dfe10173.sample::
@@ -19,7 +19,7 @@ sfx_respawn.wav::AudioStreamWAV::2848963366413262397::1796348156::1796348166::1:
 sfx_shoot.wav::AudioStreamWAV::5464956636518071278::1796348155::1796348166::1::::<><><>0<>0<>aac979f62e70e56ce4a186cfbd05973c<>res://.godot/imported/sfx_shoot.wav-fe2a21ecdbfcaa4edebea1e7a8f6a75f.sample::
 sfx_thrust.wav::AudioStreamWAV::3731191444936247601::1796348157::1796348166::1::::<><><>0<>0<>89ca3e80d9834deab2434c2a1f38ac26<>res://.godot/imported/sfx_thrust.wav-b9d5049d6b2536cfb6dc6ab73efd669c.sample::
 sfx_wave.wav::AudioStreamWAV::2177370905350819852::1796348157::1796348166::1::::<><><>0<>0<>69bf08e27a93837a7cb292366985d3c8<>res://.godot/imported/sfx_wave.wav-0a829e2150bbdb76cae68497cc258223.sample::
-::res://assets/sprites/::1796352717
+::res://assets/sprites/::1796433778
 asteroid_L_0.png::CompressedTexture2D::6224507974553264650::1796347852::1796347946::1::::<><><>0<>0<>eeeef452aba3210cec72b235c3549ddf<>res://.godot/imported/asteroid_L_0.png-7dcb9185652fa4aba9c187294937ebde.ctex::
 asteroid_L_1.png::CompressedTexture2D::5188373261092951108::1796347852::1796347946::1::::<><><>0<>0<>56c85a97c03b8a2e1509a11abaeeb582<>res://.godot/imported/asteroid_L_1.png-4021e9457f85cf9f526eccadc821ea2a.ctex::
 asteroid_L_2.png::CompressedTexture2D::3411614251644747040::1796347852::1796347946::1::::<><><>0<>0<>4d15319f0762af128441475bde849b6e<>res://.godot/imported/asteroid_L_2.png-30619079d41d9d9a36461230d85eda88.ctex::
@@ -36,7 +36,8 @@ explosion_M.png::CompressedTexture2D::5209054213160233728::1796349718::179634973
 explosion_S.png::CompressedTexture2D::2283592322196231464::1796349718::1796349730::1::::<><><>0<>0<>7033dbcd6f90d79f4d76e559922ccda6<>res://.godot/imported/explosion_S.png-8c0d97ad057b0f9f2461b6c1826d5994.ctex::
 flame_0.png::CompressedTexture2D::5221134786605809975::1796347851::1796347946::1::::<><><>0<>0<>7e33ba3bd059effa0d34d8afc8d87456<>res://.godot/imported/flame_0.png-ee148c8a68d5e227557bd54bbfe4d872.ctex::
 flame_1.png::CompressedTexture2D::4434787288476624266::1796347851::1796347946::1::::<><><>0<>0<>4e8097d2821ef8a2cb430d35302f0a93<>res://.godot/imported/flame_1.png-3b5706139cf1045d64513b34ba2ffdb5.ctex::
-jeep.png::CompressedTexture2D::5129513652928004953::1796352524::1796352717::1::::<><><>0<>0<>0541fe52327858619b754120becc0117<>res://.godot/imported/jeep.png-28baa610a3e87a491e7754b8da248d80.ctex::
+jeep.png::CompressedTexture2D::5129513652928004953::1796433778::1796434091::1::::<><><>0<>0<>0541fe52327858619b754120becc0117<>res://.godot/imported/jeep.png-28baa610a3e87a491e7754b8da248d80.ctex::
+jeep_gun.png::CompressedTexture2D::6236378963833987496::1796433778::1796434091::1::::<><><>0<>0<>252b2aa16330664c3f221ee1d06ab92a<>res://.godot/imported/jeep_gun.png-21ce44b6e92e856822d1fab01d158324.ctex::
 pow_0.png::CompressedTexture2D::7878428891051239801::1796352525::1796352717::1::::<><><>0<>0<>ca6a53f80324a66f89fd28466239be09<>res://.godot/imported/pow_0.png-06212389ffdde5d56f995d58a6525406.ctex::
 pow_1.png::CompressedTexture2D::8924752498822206182::1796352525::1796352717::1::::<><><>0<>0<>72704ebc633940d11a334e658c5e86ea<>res://.godot/imported/pow_1.png-79575f8306b2f536302921be79487c36.ctex::
 ship.png::CompressedTexture2D::1374639697346655904::1796347851::1796347946::1::::<><><>0<>0<>6e336b2a91b9b5c7e1725e433fd3ad00<>res://.godot/imported/ship.png-56ce329a24be284c0bec16b15a37bb2b.ctex::
@@ -52,15 +53,15 @@ tile_wall.png::CompressedTexture2D::6270726034818954140::1796352527::1796352717:
 tile_water.png::CompressedTexture2D::728254876878015116::1796352527::1796352717::1::::<><><>0<>0<>c890c609233b61e5e2a34bf87d555f58<>res://.godot/imported/tile_water.png-fa733acae21398373d76287ee93e53b5.ctex::
 truck.png::CompressedTexture2D::6566085722544421482::1796352525::1796352717::1::::<><><>0<>0<>9f54ffdb83e97d8784e5f3e8fdf8c5e2<>res://.godot/imported/truck.png-1ea38b1729848f1a090cd7377bf55c2e.ctex::
 turret.png::CompressedTexture2D::5469119589543583716::1796352525::1796352717::1::::<><><>0<>0<>1e7ae2420e3996b2eefdec68876022db<>res://.godot/imported/turret.png-35fad344320f5bd37c6841a928939efa.ctex::
-::res://scripts/::1796352867
+::res://scripts/::1796433778
 asteroid.gd::GDScript::927338369943376664::1796347851::0::1::::<>Node2D<><>0<>0<><>::
 audio.gd::GDScript::7558624189332782564::1796352523::0::1::::<>Node<><>0<>0<><>::
 bullet.gd::GDScript::5807087936874461851::1796352523::0::1::::<>Node2D<><>0<>0<><>::
 explosion.gd::GDScript::5705946020213204194::1796349717::0::1::::<>Node2D<><>0<>0<><>::
 grenade.gd::GDScript::6182246087370341713::1796352523::0::1::::<>Node2D<><>0<>0<><>::
-jeep.gd::GDScript::1753032245833966852::1796352867::0::1::::<>Node2D<><>0<>0<><>::
+jeep.gd::GDScript::1753032245833966852::1796433777::0::1::::<>Node2D<><>0<>0<><>::
 level.gd::GDScript::7194866766588005719::1796352523::0::1::::<>Node2D<><>0<>0<><>::
-main.gd::GDScript::3226394831014703009::1796352522::0::1::::<>Node2D<><>0<>0<><>::
+main.gd::GDScript::3226394831014703009::1796433778::0::1::::<>Node2D<><>0<>0<><>::
 player.gd::GDScript::5557571502806548589::1796347850::0::1::::<>Node2D<><>0<>0<><>::
 pow.gd::GDScript::287641072484191795::1796352524::0::1::::<>Node2D<><>0<>0<><>::
 soldier.gd::GDScript::2381605913913163591::1796352524::0::1::::<>Node2D<><>0<>0<><>::

@@ -7,16 +7,20 @@ Fight your way up a scrolling stage, rescue prisoners of war and destroy the for
 Open Godot, click **Import**, pick `project.godot` in this folder, then press **F5**.
 
 ## Controls
-| Action | Keyboard | Xbox controller |
-| --- | --- | --- |
-| Drive (8 directions) | Arrow keys or WASD | Left stick or D-pad |
-| Machine gun (always fires straight up the screen) | Space or Z | A, right trigger or right bumper |
-| Grenade (lobbed the way the jeep is pointing; blast hurts enemies and buildings) | X or C | X, B, left trigger or left bumper |
-| Restart after game over / stage clear | Enter or R | Start |
-| Toggle fullscreen | F11 | Back (View) |
-| Toggle music | M | Y |
+This is a twin-stick shooter: you drive with one hand and aim a rotating gun turret with the other.
 
-Any gamepad Godot recognises as a standard controller should work the same way. Plug it in before starting the game, or just press a button.
+| Action | Xbox controller | Keyboard + mouse |
+| --- | --- | --- |
+| Drive (8 directions) | Left stick or D-pad | WASD |
+| Aim the turret (any angle) | Right stick | Arrow keys, or move the mouse |
+| Machine gun | Right trigger (or right bumper) | Space or left click |
+| Grenade (thrown where the turret points) | Left trigger (or left bumper) | X or right click |
+| Restart after game over / stage clear | Start | Enter or R |
+| Toggle fullscreen | Back (View) | F11 |
+| Toggle music | Y | M |
+
+The turret keeps pointing where you last aimed, and a small crosshair shows where you are aiming.
+Any gamepad Godot recognises as a standard controller should work the same way.
 
 ## How to play
 - You have 5 lives. One enemy bullet destroys the jeep; you respawn with a short spell of protection.
@@ -31,7 +35,7 @@ Base resolution 640x360 (16:9), integer-scaled for pixel art: 3x = 1080p, 4x = 1
 - `main.tscn` - the only scene; it just holds `scripts/main.gd`.
 - `scripts/main.gd` - game controller: input, camera scroll, collisions, score, lives, HUD, win/lose.
 - `scripts/level.gd` - the stage: terrain drawing, buildings/walls/water, and where every enemy and POW starts. Edit the lists in `_build()` to change the map.
-- `scripts/jeep.gd` - the player's jeep.
+- `scripts/jeep.gd` - the player's jeep: driving, turret aiming (stick, keys or mouse), firing.
 - `scripts/soldier.gd`, `turret.gd` (also the boss), `truck.gd`, `pow.gd` - the actors.
 - `scripts/bullet.gd`, `grenade.gd`, `explosion.gd` - projectiles and effects.
 - `scripts/audio.gd` - music and sound effects.

@@ -47,6 +47,7 @@ var _boss_fill: ColorRect
 func _ready() -> void:
 	randomize()
 	_setup_input()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN     # the game draws its own aiming reticle
 
 	level = LevelScript.new()
 	add_child(level)
@@ -75,29 +76,35 @@ func _ready() -> void:
 # ---------------------------------------------------------------- setup
 
 func _setup_input() -> void:
-	# Keyboard + gamepad (Xbox layout: left stick / D-pad to drive, A or RT to fire,
-	# X, B or LT to throw grenades, Start to restart, Back for fullscreen, Y for music).
-	# Movement uses a small dead zone so the analog stick feels responsive.
-	_add_action("move_left", [KEY_LEFT, KEY_A],
-			[[JOY_BUTTON_DPAD_LEFT]], [[JOY_AXIS_LEFT_X, -1.0]], 0.25)
-	_add_action("move_right", [KEY_RIGHT, KEY_D],
-			[[JOY_BUTTON_DPAD_RIGHT]], [[JOY_AXIS_LEFT_X, 1.0]], 0.25)
-	_add_action("move_up", [KEY_UP, KEY_W],
-			[[JOY_BUTTON_DPAD_UP]], [[JOY_AXIS_LEFT_Y, -1.0]], 0.25)
-	_add_action("move_down", [KEY_DOWN, KEY_S],
-			[[JOY_BUTTON_DPAD_DOWN]], [[JOY_AXIS_LEFT_Y, 1.0]], 0.25)
-	_add_action("shoot", [KEY_SPACE, KEY_Z],
-			[[JOY_BUTTON_A], [JOY_BUTTON_RIGHT_SHOULDER]], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
-	_add_action("grenade", [KEY_X, KEY_C],
-			[[JOY_BUTTON_X], [JOY_BUTTON_B], [JOY_BUTTON_LEFT_SHOULDER]], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	# Twin-stick layout.
+	#   Xbox controller: left stick (or D-pad) drives, right stick aims, RT fires, LT throws grenades.
+	#   Keyboard + mouse: WASD drives, arrow keys or the mouse aim, Space / left click fires,
+	#   X / right click throws grenades.
+	# Sticks use a small dead zone so they feel responsive; triggers register after a light pull.
+	_add_action("move_left", [KEY_A], [[JOY_BUTTON_DPAD_LEFT]], [[JOY_AXIS_LEFT_X, -1.0]], 0.25)
+	_add_action("move_right", [KEY_D], [[JOY_BUTTON_DPAD_RIGHT]], [[JOY_AXIS_LEFT_X, 1.0]], 0.25)
+	_add_action("move_up", [KEY_W], [[JOY_BUTTON_DPAD_UP]], [[JOY_AXIS_LEFT_Y, -1.0]], 0.25)
+	_add_action("move_down", [KEY_S], [[JOY_BUTTON_DPAD_DOWN]], [[JOY_AXIS_LEFT_Y, 1.0]], 0.25)
+
+	_add_action("aim_left", [KEY_LEFT], [], [[JOY_AXIS_RIGHT_X, -1.0]], 0.25)
+	_add_action("aim_right", [KEY_RIGHT], [], [[JOY_AXIS_RIGHT_X, 1.0]], 0.25)
+	_add_action("aim_up", [KEY_UP], [], [[JOY_AXIS_RIGHT_Y, -1.0]], 0.25)
+	_add_action("aim_down", [KEY_DOWN], [], [[JOY_AXIS_RIGHT_Y, 1.0]], 0.25)
+
+	_add_action("shoot", [KEY_SPACE], [[JOY_BUTTON_RIGHT_SHOULDER]], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]],
+			0.3, [MOUSE_BUTTON_LEFT])
+	_add_action("grenade", [KEY_X], [[JOY_BUTTON_LEFT_SHOULDER]], [[JOY_AXIS_TRIGGER_LEFT, 1.0]],
+			0.3, [MOUSE_BUTTON_RIGHT])
+
 	_add_action("restart", [KEY_ENTER, KEY_R], [[JOY_BUTTON_START]])
 	_add_action("toggle_fullscreen", [KEY_F11], [[JOY_BUTTON_BACK]])
 	_add_action("toggle_music", [KEY_M], [[JOY_BUTTON_Y]])
 
 
 ## keys: keyboard keys. buttons: [[joy_button], ...]. axes: [[joy_axis, direction], ...] (direction -1 or 1).
+## mouse_buttons: mouse button indices.
 func _add_action(action_name: String, keys: Array, buttons: Array = [], axes: Array = [],
-		deadzone: float = 0.5) -> void:
+		deadzone: float = 0.5, mouse_buttons: Array = []) -> void:
 	if InputMap.has_action(action_name):
 		InputMap.action_erase_events(action_name)
 		InputMap.action_set_deadzone(action_name, deadzone)
@@ -116,6 +123,10 @@ func _add_action(action_name: String, keys: Array, buttons: Array = [], axes: Ar
 		aev.axis = a[0]
 		aev.axis_value = a[1]
 		InputMap.action_add_event(action_name, aev)
+	for m in mouse_buttons:
+		var mev := InputEventMouseButton.new()
+		mev.button_index = m
+		InputMap.action_add_event(action_name, mev)
 
 
 func _populate() -> void:
