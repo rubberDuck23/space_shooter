@@ -13,7 +13,7 @@ const ExplosionScript = preload("res://scripts/explosion.gd")
 const AudioScript = preload("res://scripts/audio.gd")
 
 const START_LIVES := 5
-const HALF_H := 180.0          # half the screen height (the screen is 640x360)
+const HALF_H := 180.0          # half the visible height in world units (1280x720 screen at camera zoom 2)
 const RESPAWN_DELAY := 1.6
 
 const EXPLODE_SFX := {3: "explode_l", 2: "explode_m", 1: "explode_s"}
@@ -64,6 +64,7 @@ func _ready() -> void:
 	jeep.position = Vector2(level.W / 2.0, level.H - 50.0)
 
 	cam = Camera2D.new()
+	cam.zoom = Vector2(2, 2)           # 720p screen, but the world keeps its 640x360-unit scale
 	add_child(cam)
 	cam_y = level.H - HALF_H
 	cam.position = Vector2(level.W / 2.0, cam_y)
@@ -165,31 +166,31 @@ func _build_hud() -> void:
 	add_child(layer)
 
 	_hud_label = Label.new()
-	_hud_label.position = Vector2(8, 4)
-	_hud_label.add_theme_font_size_override("font_size", 12)
+	_hud_label.position = Vector2(18, 10)
+	_hud_label.add_theme_font_size_override("font_size", 26)
 	_hud_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_hud_label.add_theme_constant_override("outline_size", 3)
+	_hud_label.add_theme_constant_override("outline_size", 7)
 	layer.add_child(_hud_label)
 
 	_message_label = Label.new()
 	_message_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_message_label.add_theme_font_size_override("font_size", 20)
+	_message_label.add_theme_font_size_override("font_size", 44)
 	_message_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_message_label.add_theme_constant_override("outline_size", 4)
+	_message_label.add_theme_constant_override("outline_size", 10)
 	layer.add_child(_message_label)
 
 	_boss_bg = ColorRect.new()
 	_boss_bg.color = Color(0, 0, 0, 0.6)
-	_boss_bg.position = Vector2(220, 18)
-	_boss_bg.size = Vector2(200, 8)
+	_boss_bg.position = Vector2(440, 676)
+	_boss_bg.size = Vector2(400, 16)
 	_boss_bg.visible = false
 	layer.add_child(_boss_bg)
 	_boss_fill = ColorRect.new()
 	_boss_fill.color = Color(0.85, 0.2, 0.2)
-	_boss_fill.position = Vector2(1, 1)
-	_boss_fill.size = Vector2(198, 6)
+	_boss_fill.position = Vector2(2, 2)
+	_boss_fill.size = Vector2(396, 12)
 	_boss_bg.add_child(_boss_fill)
 
 
@@ -442,4 +443,4 @@ func _update_hud() -> void:
 			and boss.active
 	_boss_bg.visible = show_boss
 	if show_boss:
-		_boss_fill.size.x = 198.0 * float(boss.hp) / float(boss.max_hp)
+		_boss_fill.size.x = 396.0 * float(boss.hp) / float(boss.max_hp)

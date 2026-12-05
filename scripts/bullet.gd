@@ -31,8 +31,13 @@ func kill() -> void:
 
 
 func _draw() -> void:
+	draw_set_transform(Vector2.ZERO, velocity.angle(), Vector2.ONE)
 	if faction == "player":
-		draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.95, 0.55))
+		draw_line(Vector2(-7, 0), Vector2(1, 0), Color(1.0, 0.7, 0.2, 0.35), 3.2)
+		draw_line(Vector2(-5, 0), Vector2(1.5, 0), Color(1.0, 0.95, 0.6), 1.5)
+		draw_circle(Vector2(1.2, 0), 1.2, Color.WHITE)
 	else:
-		draw_rect(Rect2(-2, -2, 4, 4), Color(0.9, 0.2, 0.18))
-		draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.9, 0.8))
+		draw_circle(Vector2.ZERO, 3.6, Color(1.0, 0.15, 0.1, 0.30))
+		draw_circle(Vector2.ZERO, 2.3, Color(0.95, 0.2, 0.15))
+		draw_circle(Vector2.ZERO, 1.1, Color(1.0, 0.92, 0.82))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

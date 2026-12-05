@@ -1,10 +1,8 @@
 extends Node2D
 ## An enemy foot soldier: runs at the jeep, keeps his distance and takes pot shots.
 
-const FRAMES := [
-	preload("res://assets/sprites/soldier_0.png"),
-	preload("res://assets/sprites/soldier_1.png"),
-]
+const Util = preload("res://scripts/util.gd")
+const SHEET := preload("res://assets/sprites/soldier.png")   # 4 walk frames of 24x24 px, facing up
 
 const SPEED := 30.0
 
@@ -19,6 +17,8 @@ var _fire_timer := randf_range(0.8, 2.0)
 var _strafe := 1.0 if randf() < 0.5 else -1.0
 var _anim := randf() * 2.0
 var _flash := 0.0
+var _face := PI / 2.0         # heading in radians (0 = right); the sprite faces up at rotation 0
+var _moving := false
 
 
 func _ready() -> void:
@@ -46,6 +46,8 @@ func _process(delta: float) -> void:
 		else:
 			vel = to_jeep.orthogonal() / dist * SPEED * 0.6 * _strafe
 		position += vel * delta
+		_moving = vel.length() > 1.0
+		_face += clampf(angle_difference(_face, to_jeep.angle()), -8.0 * delta, 8.0 * delta)
 		position = game.level.push_out(position, radius)
 
 		_fire_timer -= delta
@@ -69,5 +71,8 @@ func hit(dmg: int) -> void:
 
 
 func _draw() -> void:
-	var tex: Texture2D = FRAMES[int(_anim * 5.0) % 2]
-	draw_texture(tex, Vector2(-4, -4))
+	Util.shadow(self, Vector2(1, 2), 4.5, 3.2, 0.3)
+	var f := int(_anim * 8.0) % 4 if _moving else 0
+	draw_set_transform(Vector2.ZERO, _face + PI / 2.0, Vector2.ONE)
+	draw_texture_rect_region(SHEET, Rect2(-6, -6, 12, 12), Rect2(f * 24, 0, 24, 24))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

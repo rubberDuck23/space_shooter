@@ -38,6 +38,10 @@ func detonate() -> void:
 func _draw() -> void:
 	# It "hops": the shadow stays put while the shell rises and falls.
 	var lift := sin(clampf(1.0 - _left / RANGE, 0.0, 1.0) * PI) * 6.0
-	draw_circle(Vector2(1, 2), 2.5, Color(0, 0, 0, 0.35))
-	draw_circle(Vector2(0, -lift), 3.0, Color(0.32, 0.4, 0.2))
-	draw_circle(Vector2(-1, -lift - 1), 1.0, Color(0.7, 0.8, 0.5))
+	draw_circle(Vector2(1, 2), 3.0, Color(0, 0, 0, 0.35))
+	draw_circle(Vector2(0, -lift), 3.4, Color(0.13, 0.16, 0.08))
+	draw_circle(Vector2(0, -lift), 3.0, Color(0.34, 0.42, 0.22))
+	draw_arc(Vector2(0, -lift), 2.0, 0.5, 2.6, 8, Color(0.2, 0.26, 0.12), 0.8)
+	draw_circle(Vector2(-1.0, -lift - 1.0), 1.1, Color(0.75, 0.85, 0.55))
+	draw_rect(Rect2(-1, -lift - 4.8, 2, 1.8), Color(0.55, 0.55, 0.55))
+	draw_circle(Vector2(1.6, -lift - 4.6), 0.8, Color(1.0, 0.7, 0.2) if int(_t * 20.0) % 2 == 0 else Color(1.0, 0.95, 0.6))

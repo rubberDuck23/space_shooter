@@ -1,8 +1,11 @@
 extends Node2D
 ## A fixed gun emplacement that tracks the jeep and fires bursts. kind "boss" makes the big fortress gun.
 
-const TURRET_TEX := preload("res://assets/sprites/turret.png")
-const BOSS_TEX := preload("res://assets/sprites/boss.png")
+const Util = preload("res://scripts/util.gd")
+const TURRET_TEX := preload("res://assets/sprites/turret.png")       # 40x40 px -> 20x20 units
+const BOSS_TEX := preload("res://assets/sprites/boss.png")           # 80x80 px -> 40x40 units
+const TURRET_GUN := preload("res://assets/sprites/turret_gun.png")   # 44x16 px, pivot (10,8)
+const BOSS_GUN := preload("res://assets/sprites/boss_gun.png")       # 84x28 px, pivot (20,14)
 
 var game
 var kind := "turret"
@@ -14,7 +17,7 @@ var active := false
 var dead := false
 
 var _tex: Texture2D
-var _barrel_len := 10.0
+var _barrel_len := 16.0
 var _barrel_width := 3.0
 var _interval := 2.0
 var _burst_count := 3
@@ -39,7 +42,7 @@ func setup(turret_kind: String) -> void:
 		radius = 19.0
 		score_value = 5000
 		_tex = BOSS_TEX
-		_barrel_len = 24.0
+		_barrel_len = 31.0
 		_barrel_width = 6.0
 		_interval = 1.6
 		_burst_count = 2
@@ -106,8 +109,13 @@ func hit(dmg: int) -> void:
 
 
 func _draw() -> void:
-	draw_texture(_tex, -_tex.get_size() / 2.0)
+	var boss_kind := kind == "boss"
+	var half := 20.0 if boss_kind else 10.0
+	Util.shadow(self, Vector2(3, 4), half * 1.05, half * 0.95, 0.32)
+	draw_texture_rect(_tex, Rect2(-half, -half, half * 2.0, half * 2.0), false)
 	draw_set_transform(Vector2.ZERO, _aim, Vector2.ONE)
-	draw_line(Vector2.ZERO, Vector2(_barrel_len, 0), Color(0.12, 0.12, 0.14), _barrel_width)
-	draw_line(Vector2.ZERO, Vector2(_barrel_len - 1.0, 0), Color(0.35, 0.36, 0.4), maxf(1.0, _barrel_width - 2.0))
+	if boss_kind:
+		draw_texture_rect(BOSS_GUN, Rect2(-10, -7, 42, 14), false)
+	else:
+		draw_texture_rect(TURRET_GUN, Rect2(-5, -4, 22, 8), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

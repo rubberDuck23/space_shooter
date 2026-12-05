@@ -1,10 +1,8 @@
 extends Node2D
 ## A prisoner of war. Drive close and he runs to your jeep; touch him to rescue him.
 
-const FRAMES := [
-	preload("res://assets/sprites/pow_0.png"),
-	preload("res://assets/sprites/pow_1.png"),
-]
+const Util = preload("res://scripts/util.gd")
+const SHEET := preload("res://assets/sprites/pow.png")   # 2 frames of 24x24 px
 
 const RUN_SPEED := 40.0
 
@@ -36,5 +34,5 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var tex: Texture2D = FRAMES[int(_t * 2.5) % 2]
-	draw_texture(tex, Vector2(-4, -4))
+	Util.shadow(self, Vector2(1, 2), 4.5, 3.2, 0.3)
+	draw_texture_rect_region(SHEET, Rect2(-6, -6, 12, 12), Rect2((int(_t * 2.5) % 2) * 24, 0, 24, 24))

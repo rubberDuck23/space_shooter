@@ -1,7 +1,8 @@
 extends Node2D
 ## An armoured truck that barrels down the road toward you. Ramming it is fatal, so move aside.
 
-const TEX := preload("res://assets/sprites/truck.png")
+const TEX := preload("res://assets/sprites/truck.png")   # 56x56 px, drawn at 28x28 units
+const Util = preload("res://scripts/util.gd")
 
 const SPEED := 55.0
 
@@ -57,4 +58,5 @@ func hit(dmg: int) -> void:
 
 
 func _draw() -> void:
-	draw_texture(TEX, -TEX.get_size() / 2.0)
+	Util.shadow(self, Vector2(2, 3), 12.0, 13.0, 0.3)
+	draw_texture_rect(TEX, Rect2(-14, -14, 28, 28), false)
