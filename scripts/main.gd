@@ -75,26 +75,47 @@ func _ready() -> void:
 # ---------------------------------------------------------------- setup
 
 func _setup_input() -> void:
-	_add_action("move_left", [KEY_LEFT, KEY_A])
-	_add_action("move_right", [KEY_RIGHT, KEY_D])
-	_add_action("move_up", [KEY_UP, KEY_W])
-	_add_action("move_down", [KEY_DOWN, KEY_S])
-	_add_action("shoot", [KEY_SPACE, KEY_Z])
-	_add_action("grenade", [KEY_X, KEY_C])
-	_add_action("restart", [KEY_ENTER, KEY_R])
-	_add_action("toggle_fullscreen", [KEY_F11])
-	_add_action("toggle_music", [KEY_M])
+	# Keyboard + gamepad (Xbox layout: left stick / D-pad to drive, A or RT to fire,
+	# X, B or LT to throw grenades, Start to restart, Back for fullscreen, Y for music).
+	# Movement uses a small dead zone so the analog stick feels responsive.
+	_add_action("move_left", [KEY_LEFT, KEY_A],
+			[[JOY_BUTTON_DPAD_LEFT]], [[JOY_AXIS_LEFT_X, -1.0]], 0.25)
+	_add_action("move_right", [KEY_RIGHT, KEY_D],
+			[[JOY_BUTTON_DPAD_RIGHT]], [[JOY_AXIS_LEFT_X, 1.0]], 0.25)
+	_add_action("move_up", [KEY_UP, KEY_W],
+			[[JOY_BUTTON_DPAD_UP]], [[JOY_AXIS_LEFT_Y, -1.0]], 0.25)
+	_add_action("move_down", [KEY_DOWN, KEY_S],
+			[[JOY_BUTTON_DPAD_DOWN]], [[JOY_AXIS_LEFT_Y, 1.0]], 0.25)
+	_add_action("shoot", [KEY_SPACE, KEY_Z],
+			[[JOY_BUTTON_A], [JOY_BUTTON_RIGHT_SHOULDER]], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
+	_add_action("grenade", [KEY_X, KEY_C],
+			[[JOY_BUTTON_X], [JOY_BUTTON_B], [JOY_BUTTON_LEFT_SHOULDER]], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	_add_action("restart", [KEY_ENTER, KEY_R], [[JOY_BUTTON_START]])
+	_add_action("toggle_fullscreen", [KEY_F11], [[JOY_BUTTON_BACK]])
+	_add_action("toggle_music", [KEY_M], [[JOY_BUTTON_Y]])
 
 
-func _add_action(action_name: String, keys: Array) -> void:
+## keys: keyboard keys. buttons: [[joy_button], ...]. axes: [[joy_axis, direction], ...] (direction -1 or 1).
+func _add_action(action_name: String, keys: Array, buttons: Array = [], axes: Array = [],
+		deadzone: float = 0.5) -> void:
 	if InputMap.has_action(action_name):
 		InputMap.action_erase_events(action_name)
+		InputMap.action_set_deadzone(action_name, deadzone)
 	else:
-		InputMap.add_action(action_name)
+		InputMap.add_action(action_name, deadzone)
 	for key in keys:
 		var ev := InputEventKey.new()
 		ev.physical_keycode = key
 		InputMap.action_add_event(action_name, ev)
+	for b in buttons:
+		var bev := InputEventJoypadButton.new()
+		bev.button_index = b[0]
+		InputMap.action_add_event(action_name, bev)
+	for a in axes:
+		var aev := InputEventJoypadMotion.new()
+		aev.axis = a[0]
+		aev.axis_value = a[1]
+		InputMap.action_add_event(action_name, aev)
 
 
 func _populate() -> void:
@@ -343,7 +364,7 @@ func _jeep_hit() -> void:
 	if lives <= 0:
 		state = "game_over"
 		audio.stop_music()
-		_message_label.text = "GAME OVER\nScore: %d\nPOWs rescued: %d / %d\n\nPress Enter or R to try again" % [
+		_message_label.text = "GAME OVER\nScore: %d\nPOWs rescued: %d / %d\n\nPress Enter, R or Start to try again" % [
 			score, pows_rescued, pows_total]
 		get_tree().create_timer(0.9).timeout.connect(func():
 			if state == "game_over":
@@ -400,7 +421,7 @@ func _show_clear() -> void:
 	var bonus := pows_rescued * 1000
 	score += bonus
 	audio.play_sfx("stage_clear")
-	_message_label.text = "STAGE CLEAR!\nPOWs rescued: %d / %d  (+%d)\nScore: %d\n\nPress Enter or R to play again" % [
+	_message_label.text = "STAGE CLEAR!\nPOWs rescued: %d / %d  (+%d)\nScore: %d\n\nPress Enter, R or Start to play again" % [
 		pows_rescued, pows_total, bonus, score]
 
 

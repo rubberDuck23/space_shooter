@@ -7,14 +7,16 @@ Fight your way up a scrolling stage, rescue prisoners of war and destroy the for
 Open Godot, click **Import**, pick `project.godot` in this folder, then press **F5**.
 
 ## Controls
-| Action | Keys |
-| --- | --- |
-| Drive (8 directions) | Arrow keys  or  WASD |
-| Machine gun (fires the way the jeep faces) | Space  or  Z |
-| Grenade (lobbed forward, blast hurts enemies and buildings) | X  or  C |
-| Restart after game over / stage clear | Enter  or  R |
-| Toggle fullscreen | F11 |
-| Toggle music | M |
+| Action | Keyboard | Xbox controller |
+| --- | --- | --- |
+| Drive (8 directions) | Arrow keys or WASD | Left stick or D-pad |
+| Machine gun (always fires straight up the screen) | Space or Z | A, right trigger or right bumper |
+| Grenade (lobbed the way the jeep is pointing; blast hurts enemies and buildings) | X or C | X, B, left trigger or left bumper |
+| Restart after game over / stage clear | Enter or R | Start |
+| Toggle fullscreen | F11 | Back (View) |
+| Toggle music | M | Y |
+
+Any gamepad Godot recognises as a standard controller should work the same way. Plug it in before starting the game, or just press a button.
 
 ## How to play
 - You have 5 lives. One enemy bullet destroys the jeep; you respawn with a short spell of protection.
